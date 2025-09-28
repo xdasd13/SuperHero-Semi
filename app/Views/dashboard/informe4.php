@@ -34,7 +34,7 @@
       }
 
       grafico = new Chart(lienzo, {
-        type: typeChart, // 'bar', 'pie', etc.
+        type: typeChart,
         data: {
           labels: labels,
           datasets: [{
@@ -65,7 +65,7 @@
         },
         options: {
           responsive: true,
-          scales: typeChart === 'pie' ? {} : { // Las gráficas pie no usan escalas
+          scales: typeChart === 'pie' ? {} : {
             y: {
               beginAtZero: true,
               precision: 0
@@ -90,7 +90,7 @@
           if (type === 'publisher') {
             renderGraphic(
               'bar',
-              data.resumen.publishers.map(row => row.publisher_name),
+              data.resumen.publishers.map(row => row.publisher),
               data.resumen.publishers.map(row => row.total),
               'Publishers'
             );

@@ -1,68 +1,198 @@
-# CodeIgniter 4 Application Starter
+# 🦸‍♂️ SuperHero-Semi
 
-## What is CodeIgniter?
+Sistema de gestión y análisis de superhéroes desarrollado con **CodeIgniter 4**, que incluye dashboards interactivos, generación de reportes PDF y análisis estadísticos.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## 📋 Descripción
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+SuperHero-Semi es una aplicación web que permite gestionar y analizar información de superhéroes mediante:
+- **Dashboards interactivos** con gráficos dinámicos
+- **Generación de reportes PDF** personalizables
+- **Análisis estadísticos** por publisher, género y alineación
+- **APIs REST** para consumo de datos en JSON
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## 🚀 Características Principales
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+### 📊 **Dashboards**
+- **Informe 1-4**: Dashboards con diferentes métricas
+- **Selección Editorial**: Gráficos interactivos de publishers
+- **Análisis de Peso**: Visualización de promedios con ordenamiento dinámico
 
-## Installation & updates
+### 📄 **Reportes PDF**
+- **Vista previa** en tiempo real antes de generar
+- **Filtros personalizables** por género y límite de registros
+- **Diseño profesional** con tablas ordenadas y estadísticas
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+### 🔌 **APIs REST**
+- Endpoints para datos de dashboards
+- APIs para publishers y análisis de peso
+- Respuestas en formato JSON optimizadas
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## 🛠️ Tecnologías Utilizadas
 
-## Setup
+- **Backend**: CodeIgniter 4 (PHP 8.1+)
+- **Frontend**: Bootstrap 5, Chart.js
+- **Base de Datos**: MySQL
+- **PDF**: HTML2PDF
+- **Arquitectura**: MVC (Model-View-Controller)
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## 📁 Estructura del Proyecto
 
-## Important Change with index.php
+```
+SuperHero-Semi/
+├── app/
+│   ├── Controllers/
+│   │   ├── DashboardController.php    # Dashboards y vistas
+│   │   ├── PublisherController.php    # APIs de publishers
+│   │   └── ReporteController.php      # Generación de PDFs
+│   ├── Models/
+│   │   ├── ReporteAlignment.php       # Modelo de alineaciones
+│   │   ├── ReporteGender.php          # Modelo de géneros
+│   │   ├── ReportePublisher.php       # Modelo de publishers
+│   │   └── SuperheroWeight.php        # Modelo de análisis de peso
+│   ├── Views/
+│   │   ├── dashboard/
+│   │   │   ├── informe1-4.php         # Dashboards existentes
+│   │   │   ├── seleccionEditorial.php # Selección de publishers
+│   │   │   └── analisisPeso.php       # Análisis de peso
+│   │   └── reportes/
+│   │       ├── reportePdf.php         # Formulario de PDF
+│   │       └── pdfTemplate.php        # Template del PDF
+│   └── Database/
+│       ├── vistas.sql                 # Vistas de la BD
+│       ├── 01_reference_data.sql      # Datos de referencia
+│       └── 02_hero_attribute.sql      # Atributos de héroes
+├── public/                            # Archivos públicos
+└── vendor/                            # Dependencias
+```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## 🔗 Rutas Principales
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### **Vistas**
+```php
+GET  /dashboard/informe1              # Dashboard 1
+GET  /dashboard/informe2              # Dashboard 2  
+GET  /dashboard/informe3              # Dashboard 3
+GET  /dashboard/informe4              # Dashboard 4
+GET  /dashboard/seleccion-editorial   # Selección de Publishers
+GET  /dashboard/analisis-peso         # Análisis de Peso
+GET  /reportes/pdf                    # Formulario PDF
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+### **APIs**
+```php
+GET  /api/publishers/list             # Lista de publishers
+POST /api/publishers/chart-data       # Datos para gráficos
+GET  /api/publishers/weights          # Análisis de peso
+POST /reportes/generatePdf            # Generar PDF
+POST /reportes/getPreviewData         # Vista previa PDF
+```
 
-## Repository Management
+## ⚙️ Instalación
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### **Requisitos**
+- PHP 8.1+
+- MySQL 5.7+
+- Composer
+- XAMPP/WAMP (recomendado)
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+### **Pasos**
 
-## Server Requirements
+1. **Clonar el repositorio**
+   ```bash
+   git clone [repository-url]
+   cd SuperHero-Semi
+   ```
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+2. **Instalar dependencias**
+   ```bash
+   composer install
+   ```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+3. **Configurar base de datos**
+   ```bash
+   cp env .env
+   # Editar .env con tus credenciales de BD
+   ```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+4. **Importar base de datos**
+   ```sql
+   -- Ejecutar en orden:
+   app/Database/01_reference_data.sql
+   app/Database/02_hero_attribute.sql
+   app/Database/vistas.sql
+   ```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+5. **Configurar servidor web**
+   - Apuntar DocumentRoot a `/public`
+   - O usar servidor integrado: `php spark serve`
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## 🎯 Uso
+
+### **Dashboards**
+1. Acceder a `/dashboard/seleccion-editorial`
+2. Seleccionar publishers deseados
+3. Generar gráfico interactivo
+
+### **Análisis de Peso**
+1. Ir a `/dashboard/analisis-peso`
+2. Seleccionar ordenamiento (menor a mayor / mayor a menor)
+3. Ver gráfico de línea con promedios
+
+### **Reportes PDF**
+1. Visitar `/reportes/pdf`
+2. Configurar título, géneros y límite
+3. Ver vista previa
+4. Generar y descargar PDF
+
+## 🔧 Configuración
+
+### **Base de Datos (.env)**
+```env
+database.default.hostname = localhost
+database.default.database = superhero
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+```
+
+### **URLs Base**
+```env
+app.baseURL = 'http://localhost/SuperHero-Semi/public/'
+```
+
+## 📊 Características Técnicas
+
+### **Buenas Prácticas Implementadas**
+- ✅ Arquitectura MVC estricta
+- ✅ Separación de HTML del controlador
+- ✅ APIs REST con respuestas JSON
+- ✅ Validación de datos
+- ✅ Manejo de errores
+- ✅ Caché para optimización
+- ✅ Responsive design
+
+### **Seguridad**
+- ✅ Sanitización de inputs
+- ✅ Validación de parámetros
+- ✅ Headers de seguridad
+- ✅ Escape de datos en vistas
+
+## 🤝 Contribución
+
+1. Fork el proyecto
+2. Crear rama feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit cambios (`git commit -am 'Agregar nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Crear Pull Request
+
+## 📝 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
+
+## 👥 Autor
+
+Desarrollado con ❤️ usando CodeIgniter 4
+
+---
+
+**¿Necesitas ayuda?** Revisa la documentación de [CodeIgniter 4](https://codeigniter.com/user_guide/) o crea un issue en el repositorio.
