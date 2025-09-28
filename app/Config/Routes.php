@@ -29,9 +29,23 @@ $routes->get('/dashboard/informe3', 'DashboardController::getInforme3');
 $routes->get('/dashboard/informe4', 'DashboardController::getInforme4');
 
 
+//Nuevas vistas
+$routes->get('/reportes/pdf', 'ReporteController::showReportePdf');
+$routes->get('/dashboard/seleccion-editorial', 'DashboardController::getSeleccionEditorial');
+$routes->get('/dashboard/analisis-peso', 'DashboardController::getAnalisisPeso');
+
+//Generar PDF
+$routes->post('/reportes/generatePdf', 'ReporteController::generatePdf');
+$routes->post('/reportes/getPreviewData', 'ReporteController::getPreviewData');
+
 //API
 $routes->get('/public/api/getdatainforme2', 'DashboardController::getDataInforme2');
 $routes->get('/public/api/getdatainforme3', 'DashboardController::getDataInforme3');
 $routes->get('/public/api/getdatainforme4', 'DashboardController::getDataInforme4');
 $routes->get('/public/api/getdatainforme3cache', 'DashboardController::getDataInforme3Cache');
 $routes->get('/public/api/getdatainforme4cache', 'DashboardController::getDataInforme4Cache');
+
+//Nuevas APIs
+$routes->get('/api/publishers/list', 'PublisherController::getPublishersList');
+$routes->post('/api/publishers/chart-data', 'PublisherController::getChartData');
+$routes->get('/api/publishers/weights', 'PublisherController::getPublishersWeights');
