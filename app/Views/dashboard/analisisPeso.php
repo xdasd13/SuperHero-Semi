@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Análisis de Peso - SuperHero</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   
   <style>
@@ -149,18 +150,18 @@
           <div class="header-section">
             <h2 class="main-title">
               <i class="bi bi-speedometer2 me-2"></i>
-              Promedio Pesos SH Publisher
+              Análisis de Peso Promedio por Publisher
             </h2>
             <p class="subtitle">
-              <i class="bi bi-sort-numeric-up me-1"></i>
-              Ordenar menor a mayor
+              <i class="bi bi-graph-up me-1"></i>
+              Todos los publishers con datos válidos de peso
             </p>
           </div>
           
           <!-- Chart Controls -->
           <div class="chart-controls">
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-secondary">Gráfico de Línea</span>
+              <span class="badge bg-success">Gráfico Lineal</span>
               <span id="trendIndicator" class="trend-indicator" style="display: none;">
                 <i class="bi bi-trending-up me-1"></i>
                 Tendencia ascendente
@@ -222,6 +223,10 @@
               <div class="stat-value" id="publisherCount">--</div>
               <div class="stat-label">Publishers Analizados</div>
             </div>
+            <div class="stat-card">
+              <div class="stat-value" id="totalPublishers">--</div>
+              <div class="stat-label">Total Publishers en BD</div>
+            </div>
           </div>
           
           <!-- Additional Info -->
@@ -234,6 +239,7 @@
               • <strong>Eje X:</strong> Publishers (nombres abreviados)<br>
               • <strong>Eje Y:</strong> Peso promedio en kg<br>
               • <strong>Ordenamiento:</strong> De menor a mayor peso promedio<br>
+              • <strong>Filtros:</strong> Solo publishers con datos válidos de peso<br>
               • <strong>Actualización:</strong> <span id="lastUpdate">--</span>
             </small>
           </div>
@@ -263,6 +269,7 @@
     const maxWeight = document.getElementById('maxWeight');
     const minWeight = document.getElementById('minWeight');
     const publisherCount = document.getElementById('publisherCount');
+    const totalPublishers = document.getElementById('totalPublishers');
     
     // Cargar datos al iniciar
     document.addEventListener('DOMContentLoaded', loadWeightData);
@@ -287,9 +294,12 @@
         if (data.success && data.weights && data.weights.length > 0) {
           chartData = data.weights;
           renderWeightChart();
-          updateStatistics();
+          updateStatistics(data);
           updateLastUpdate();
           showChart();
+          
+          // Mostrar información en consola para debug
+          console.log(`Analizando ${data.total_publishers_analyzed} de ${data.total_publishers_in_db} publishers totales`);
         } else {
           showNoData();
         }
@@ -365,7 +375,9 @@
             pointBorderColor: '#fff',
             pointBorderWidth: 2,
             pointRadius: 6,
-            pointHoverRadius: 8
+            pointHoverRadius: 8,
+            pointHoverBackgroundColor: 'rgba(255, 99, 132, 1)',
+            pointHoverBorderColor: 'rgba(255, 99, 132, 1)'
           }]
         },
         options: {
@@ -382,6 +394,10 @@
               },
               grid: {
                 display: false
+              },
+              ticks: {
+                maxRotation: 45,
+                minRotation: 0
               }
             },
             y: {
@@ -441,7 +457,7 @@
       return abbreviations[name] || name.substring(0, 8);
     }
     
-    function updateStatistics() {
+    function updateStatistics(data) {
       if (!chartData || chartData.length === 0) return;
       
       const weights = chartData.map(item => parseFloat(item.avg_weight));
@@ -453,6 +469,11 @@
       maxWeight.textContent = `${max.toFixed(1)} kg`;
       minWeight.textContent = `${min.toFixed(1)} kg`;
       publisherCount.textContent = chartData.length;
+      
+      // Mostrar total de publishers en BD si está disponible
+      if (data && data.total_publishers_in_db) {
+        totalPublishers.textContent = data.total_publishers_in_db;
+      }
     }
     
     function showTrendIndicator() {

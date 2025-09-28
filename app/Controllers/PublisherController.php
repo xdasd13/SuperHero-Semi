@@ -125,17 +125,22 @@ class PublisherController extends BaseController{
       $query = $db->query("
         SELECT 
           p.publisher_name,
-          AVG(CAST(s.weight_kg AS DECIMAL(10,2))) as avg_weight,
-          COUNT(s.id) as superhero_count
+          COALESCE(AVG(CAST(s.weight_kg AS DECIMAL(10,2))), 0) as avg_weight,
+          COUNT(CASE WHEN s.weight_kg IS NOT NULL 
+                     AND s.weight_kg != '' 
+                     AND s.weight_kg != '0'
+                     AND s.weight_kg != 'null'
+                     AND CAST(s.weight_kg AS DECIMAL(10,2)) > 0 
+                THEN s.id END) as superhero_count
         FROM publisher p
-        INNER JOIN superhero s ON p.id = s.publisher_id
+        LEFT JOIN superhero s ON p.id = s.publisher_id
         WHERE s.weight_kg IS NOT NULL 
           AND s.weight_kg != '' 
           AND s.weight_kg != '0'
           AND s.weight_kg != 'null'
           AND CAST(s.weight_kg AS DECIMAL(10,2)) > 0
         GROUP BY p.id, p.publisher_name
-        HAVING superhero_count >= 2
+        HAVING superhero_count >= 1
         ORDER BY avg_weight ASC
       ");
       
@@ -155,11 +160,16 @@ class PublisherController extends BaseController{
         $weight['superhero_count'] = intval($weight['superhero_count']);
       }
 
+      // Obtener el total de publishers en la base de datos
+      $totalPublishersQuery = $db->query("SELECT COUNT(*) as total FROM publisher");
+      $totalPublishers = $totalPublishersQuery->getRow()->total;
+
       return $this->response->setJSON([
         'success' => true,
         'message' => 'Datos de peso cargados correctamente',
         'weights' => $weights,
-        'total_publishers' => count($weights)
+        'total_publishers_analyzed' => count($weights),
+        'total_publishers_in_db' => intval($totalPublishers)
       ]);
 
     } catch (\Exception $e) {
