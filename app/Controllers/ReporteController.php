@@ -185,4 +185,144 @@ class ReporteController extends BaseController
     }
   }
 
+  public function showReportePdf(){
+    return view('reportes/reportePdf');
+  }
+
+  public function generatePdf(){
+    try {
+      // Obtener datos del formulario
+      $titulo = $this->request->getPost('titulo') ?? 'Reporte SH 2025';
+      $generos = $this->request->getPost('generos') ?? [];
+      $limite = intval($this->request->getPost('limite')) ?? 50;
+
+      // Validaciones
+      if ($limite < 10) $limite = 10;
+      if ($limite > 200) $limite = 200;
+      if (empty($generos)) $generos = [1, 2];
+
+      // Construir consulta SQL
+      $placeholders = str_repeat('?,', count($generos) - 1) . '?';
+      
+      $query = $this->db->query("
+        SELECT 
+          s.superhero_name,
+          g.gender,
+          p.publisher_name,
+          a.alignment,
+          s.height_cm,
+          s.weight_kg
+        FROM superhero s
+        LEFT JOIN gender g ON s.gender_id = g.id
+        LEFT JOIN publisher p ON s.publisher_id = p.id
+        LEFT JOIN alignment a ON s.alignment_id = a.id
+        WHERE s.gender_id IN ($placeholders)
+        ORDER BY s.superhero_name ASC
+        LIMIT ?
+      ", array_merge($generos, [$limite]));
+
+      $superheroes = $query->getResultArray();
+
+      if (empty($superheroes)) {
+        return $this->response->setJSON([
+          'success' => false,
+          'message' => 'No se encontraron superhéroes con los criterios seleccionados'
+        ]);
+      }
+
+      // Preparar datos para la vista
+      $generosTexto = [];
+      if (in_array('1', $generos)) $generosTexto[] = 'Masculino';
+      if (in_array('2', $generos)) $generosTexto[] = 'Femenino';
+      if (in_array('3', $generos)) $generosTexto[] = 'N/A';
+
+      $data = [
+        'titulo' => $titulo,
+        'fechaGeneracion' => date('d/m/Y H:i:s'),
+        'totalSuperheroes' => count($superheroes),
+        'generosTexto' => implode(', ', $generosTexto),
+        'superheroes' => $superheroes
+      ];
+
+      // Generar HTML usando la vista
+      $htmlContent = view('reportes/pdfTemplate', $data);
+
+      // Crear PDF
+      $html2PDF = new Html2Pdf('P', 'A4', 'es', true, 'UTF-8', [10, 10, 10, 10]);
+      $html2PDF->setDefaultFont('Arial');
+      $html2PDF->writeHTML($htmlContent);
+      
+      // Configurar headers para descarga
+      $filename = 'reporte_superheroes_' . date('Y-m-d_H-i-s') . '.pdf';
+      
+      $this->response->setHeader('Content-Type', 'application/pdf');
+      $this->response->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
+      
+      return $this->response->setBody($html2PDF->output($filename, 'S'));
+
+    } catch (Html2PdfException $e) {
+      log_message('error', 'Error HTML2PDF: ' . $e->getMessage());
+      return $this->response->setStatusCode(500)->setJSON([
+        'success' => false,
+        'message' => 'Error al generar el PDF: ' . $e->getMessage()
+      ]);
+    } catch (\Exception $e) {
+      log_message('error', 'Error general en generatePdf: ' . $e->getMessage());
+      return $this->response->setStatusCode(500)->setJSON([
+        'success' => false,
+        'message' => 'Error interno del servidor'
+      ]);
+    }
+  }
+
+  // Método para obtener vista previa de los datos
+  public function getPreviewData(){
+    $this->response->setContentType('application/json');
+    
+    try {
+      $titulo = $this->request->getPost('titulo') ?? 'Reporte SH 2025';
+      $generos = $this->request->getPost('generos') ?? [];
+      $limite = intval($this->request->getPost('limite')) ?? 50;
+
+      if ($limite < 10) $limite = 10;
+      if ($limite > 200) $limite = 200;
+      if (empty($generos)) $generos = [1, 2];
+
+      $placeholders = str_repeat('?,', count($generos) - 1) . '?';
+      
+      $query = $this->db->query("
+        SELECT 
+          s.superhero_name,
+          g.gender,
+          p.publisher_name,
+          a.alignment,
+          s.height_cm,
+          s.weight_kg
+        FROM superhero s
+        LEFT JOIN gender g ON s.gender_id = g.id
+        LEFT JOIN publisher p ON s.publisher_id = p.id
+        LEFT JOIN alignment a ON s.alignment_id = a.id
+        WHERE s.gender_id IN ($placeholders)
+        ORDER BY s.superhero_name ASC
+        LIMIT ?
+      ", array_merge($generos, [$limite]));
+
+      $superheroes = $query->getResultArray();
+
+      return $this->response->setJSON([
+        'success' => true,
+        'data' => $superheroes,
+        'total' => count($superheroes)
+      ]);
+
+    } catch (\Exception $e) {
+      return $this->response->setJSON([
+        'success' => false,
+        'message' => 'Error al obtener vista previa'
+      ]);
+    }
+  }
+
+
+
 }
