@@ -26,6 +26,14 @@ class DashboardController extends BaseController{
     return view('dashboard/informe4');
   }
 
+  public function getSeleccionEditorial(){
+    return view('dashboard/seleccionEditorial');
+  }
+
+  public function getAnalisisPeso(){
+    return view('dashboard/analisisPeso');
+  }
+
   //Retorna JSON que requiere la vista
   public function getDataInforme2() {
     $this->response->setContentType('application/json');
