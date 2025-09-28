@@ -1,8 +1,8 @@
-# 🦸‍♂️ SuperHero-Semi
+#  SuperHero
 
 Sistema de gestión y análisis de superhéroes desarrollado con **CodeIgniter 4**, que incluye dashboards interactivos, generación de reportes PDF y análisis estadísticos.
 
-## 📋 Descripción
+##  Descripción
 
 SuperHero-Semi es una aplicación web que permite gestionar y analizar información de superhéroes mediante:
 - **Dashboards interactivos** con gráficos dinámicos
@@ -10,24 +10,24 @@ SuperHero-Semi es una aplicación web que permite gestionar y analizar informaci
 - **Análisis estadísticos** por publisher, género y alineación
 - **APIs REST** para consumo de datos en JSON
 
-## 🚀 Características Principales
+##  Características Principales
 
-### 📊 **Dashboards**
+###  **Dashboards**
 - **Informe 1-4**: Dashboards con diferentes métricas
 - **Selección Editorial**: Gráficos interactivos de publishers
 - **Análisis de Peso**: Visualización de promedios con ordenamiento dinámico
 
-### 📄 **Reportes PDF**
+###  **Reportes PDF**
 - **Vista previa** en tiempo real antes de generar
 - **Filtros personalizables** por género y límite de registros
 - **Diseño profesional** con tablas ordenadas y estadísticas
 
-### 🔌 **APIs REST**
+###  **APIs REST**
 - Endpoints para datos de dashboards
 - APIs para publishers y análisis de peso
 - Respuestas en formato JSON optimizadas
 
-## 🛠️ Tecnologías Utilizadas
+##  Tecnologías Utilizadas
 
 - **Backend**: CodeIgniter 4 (PHP 8.1+)
 - **Frontend**: Bootstrap 5, Chart.js
@@ -35,7 +35,7 @@ SuperHero-Semi es una aplicación web que permite gestionar y analizar informaci
 - **PDF**: HTML2PDF
 - **Arquitectura**: MVC (Model-View-Controller)
 
-## 📁 Estructura del Proyecto
+##  Estructura del Proyecto
 
 ```
 SuperHero-Semi/
@@ -65,7 +65,7 @@ SuperHero-Semi/
 └── vendor/                            # Dependencias
 ```
 
-## 🔗 Rutas Principales
+##  Rutas Principales
 
 ### **Vistas**
 ```php
@@ -87,7 +87,7 @@ POST /reportes/generatePdf            # Generar PDF
 POST /reportes/getPreviewData         # Vista previa PDF
 ```
 
-## ⚙️ Instalación
+##  Instalación
 
 ### **Requisitos**
 - PHP 8.1+
@@ -99,13 +99,15 @@ POST /reportes/getPreviewData         # Vista previa PDF
 
 1. **Clonar el repositorio**
    ```bash
-   git clone [repository-url]
+   git clone [url del repositorio]
    cd SuperHero-Semi
    ```
 
 2. **Instalar dependencias**
    ```bash
    composer install
+
+   composer require spipu/html2pdf
    ```
 
 3. **Configurar base de datos**
@@ -119,32 +121,46 @@ POST /reportes/getPreviewData         # Vista previa PDF
    -- Ejecutar en orden:
    app/Database/01_reference_data.sql
    app/Database/02_hero_attribute.sql
+   app/Database/03_hero_power.sql
    app/Database/vistas.sql
    ```
 
 5. **Configurar servidor web**
-   - Apuntar DocumentRoot a `/public`
-   - O usar servidor integrado: `php spark serve`
-
-## 🎯 Uso
+- En XAMPP ve a `C:\xampp\apache\conf\extra` y modifica el archivo `httpd-vhosts.conf` para que apunte a la carpeta public de la aplicación
+ ```bash
+<VirtualHost *:80>
+    ServerName superhero.test
+    DocumentRoot "C:/xampp/htdocs/SuperHero-Semi/public"
+    <Directory "C:/xampp/htdocs/SuperHero-Semi/public">
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+ ```
+- En el archivo `C:\Windows\System32\drivers\etc\hosts` agrega la siguiente linea
+ ```bash
+127.0.0.1 superhero.test
+ ```
+- Reinicia el servidor de XAMPP
+##  Uso
 
 ### **Dashboards**
-1. Acceder a `/dashboard/seleccion-editorial`
+1. Acceder a `superhero.test/dashboard/seleccion-editorial`
 2. Seleccionar publishers deseados
 3. Generar gráfico interactivo
 
 ### **Análisis de Peso**
-1. Ir a `/dashboard/analisis-peso`
+1. Ir a `superhero.test/dashboard/analisis-peso`
 2. Seleccionar ordenamiento (menor a mayor / mayor a menor)
 3. Ver gráfico de línea con promedios
 
 ### **Reportes PDF**
-1. Visitar `/reportes/pdf`
+1. Visitar `superhero.test/reportes/pdf`
 2. Configurar título, géneros y límite
 3. Ver vista previa
 4. Generar y descargar PDF
 
-## 🔧 Configuración
+##  Configuración
 
 ### **Base de Datos (.env)**
 ```env
@@ -157,10 +173,10 @@ database.default.DBDriver = MySQLi
 
 ### **URLs Base**
 ```env
-app.baseURL = 'http://localhost/SuperHero-Semi/public/'
+app.baseURL = 'http://superhero.test/'
 ```
 
-## 📊 Características Técnicas
+##  Características Técnicas
 
 ### **Buenas Prácticas Implementadas**
 - ✅ Arquitectura MVC estricta
@@ -176,14 +192,6 @@ app.baseURL = 'http://localhost/SuperHero-Semi/public/'
 - ✅ Validación de parámetros
 - ✅ Headers de seguridad
 - ✅ Escape de datos en vistas
-
-## 🤝 Contribución
-
-1. Fork el proyecto
-2. Crear rama feature (`git checkout -b feature/nueva-funcionalidad`)
-3. Commit cambios (`git commit -am 'Agregar nueva funcionalidad'`)
-4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
-5. Crear Pull Request
 
 ## 📝 Licencia
 
