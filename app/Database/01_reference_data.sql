@@ -1,6 +1,6 @@
 CREATE DATABASE superhero;
 
-
+USE superhero;
 CREATE TABLE superhero.alignment (
   id INT NOT NULL AUTO_INCREMENT,
   alignment varchar(10) DEFAULT NULL,

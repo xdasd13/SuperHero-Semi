@@ -1,3 +1,4 @@
+
 CREATE TABLE superhero.hero_attribute (
   hero_id INT DEFAULT NULL,
   attribute_id INT DEFAULT NULL,
